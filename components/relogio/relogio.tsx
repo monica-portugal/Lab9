@@ -3,12 +3,15 @@
 import { useEffect, useState } from 'react';
 
 export default function Relogio() {
-  const [hora, setHora] = useState<string>(() => new Date().toLocaleTimeString());
+  const [hora, setHora] = useState<string>('');
 
   useEffect(() => {
-    const id = setInterval(() => {
+    const atualizarHora = () => {
       setHora(new Date().toLocaleTimeString());
-    }, 1000);
+    };
+
+    atualizarHora();
+    const id = setInterval(atualizarHora, 1000);
 
     return () => clearInterval(id);
   }, []);
