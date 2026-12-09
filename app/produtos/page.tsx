@@ -1,6 +1,7 @@
 'use client'
 import useSWR from 'swr'
 import {Product} from '@/models/interfaces'
+import ProdutoCard from '@/components/produtoCard/produtoCard'
 
 async function fetcher(url: string) {
     const urlRecebido = await fetch (url);
@@ -23,7 +24,11 @@ export default function ProdutosPage() {
   return (
     <main>
       <h1>DEISI Shop</h1>
-      <pre>{JSON.stringify(products, null, 2)}</pre>
+      <section>
+        {products?.map((product) => (
+          <ProdutoCard key={product.id} product ={product}/>
+        ))}
+      </section>
     </main>
   );
 }
